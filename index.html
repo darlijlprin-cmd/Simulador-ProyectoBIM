@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Proyecto de consultoría BIM</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI';
+    background: radial-gradient(circle, #1a0f2e, #120822);
+    color:white;
+}
+
+header { padding:20px; }
+h1 { color:#ff4d4d; }
+
+.container {
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+.column {
+    background:#1f1b2e;
+    border-radius:15px;
+    padding:15px;
+    width:25%;
+    min-height:400px;
+}
+
+.column h2 {
+    display:flex;
+    justify-content:space-between;
+}
+
+.card {
+    background:#2a2342;
+    padding:12px;
+    border-radius:12px;
+    margin:10px 0;
+    border-left:4px solid #b66cff;
+    cursor:grab;
+}
+
+.badge {
+    font-size:11px;
+    padding:3px 6px;
+    border-radius:6px;
+}
+
+.alta {background:#ff4d4d;}
+.media {background:#ffaa00;}
+.baja {background:#00c853;}
+
+.progress-bar {
+    height:6px;
+    background:#444;
+    border-radius:10px;
+    margin-top:5px;
+}
+
+.progress-fill {
+    height:100%;
+    background:#ff4d4d;
+    border-radius:10px;
+}
+
+.top-progress {
+    position:absolute;
+    right:20px;
+    top:20px;
+    background:#1f1b2e;
+    padding:10px;
+    border-radius:10px;
+    width:180px;
+}
+
+input, select {
+    padding:8px;
+    margin:5px;
+    border-radius:8px;
+    border:none;
+}
+
+button {
+    background:#ff4d4d;
+    color:white;
+    border:none;
+    padding:8px;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📊 Proyecto de consultoría BIM</h1>
+
+<input id="title" placeholder="Nombre de la tarea">
+<input id="desc" placeholder="Descripción">
+
+<select id="responsable">
+<option>Marcela Romero</option>
+<option>Darlis Jara</option>
+<option>Laura Alemán</option>
+<option>Leidi Jara</option>
+<option>Carlos Lemus</option>
+</select>
+
+<select id="priority">
+<option value="alta">Alta</option>
+<option value="media">Media</option>
+<option value="baja">Baja</option>
+</select>
+
+<button onclick="addCard()">+ Agregar tarea</button>
+</header>
+
+<div class="top-progress">
+<strong>Avance</strong>
+<div class="progress-bar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<p id="progressText">0%</p>
+</div>
+
+<div class="container">
+
+<!-- POR HACER -->
+<div class="column" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+<h2>🟦 Por hacer <span id="c1"></span></h2>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Ajustes finales del modelo BIM</strong><br>
+<small>Optimización final del modelo</small><br>
+👤 Darlis Jara<br>
+<span class="badge baja">Baja</span>
+</div>
+
+</div>
+
+<!-- EN PROCESO -->
+<div class="column" id="doing" ondrop="drop(event)" ondragover="allowDrop(event)">
+<h2>🟨 En proceso <span id="c2"></span></h2>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Adquisición de software BIM</strong><br>
+<small>Gestión de licencias</small><br>
+👤 Darlis Jara<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Adquisición de equipos de cómputo</strong><br>
+<small>Compra de equipos</small><br>
+👤 Laura Alemán<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Contratación de personal especializado</strong><br>
+<small>Selección de equipo</small><br>
+👤 Marcela Romero<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Configuración del sistema BIM</strong><br>
+<small>Instalación y ajustes</small><br>
+👤 Darlis Jara<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Capacitación del equipo en metodología BIM</strong><br>
+<small>Formación BIM</small><br>
+👤 Marcela Romero<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Modelado BIM del proyecto</strong><br>
+<small>Desarrollo del modelo</small><br>
+👤 Leidi Jara<br>
+<span class="badge alta">Alta</span>
+</div>
+
+</div>
+
+<!-- EN REVISIÓN -->
+<div class="column" id="review" ondrop="drop(event)" ondragover="allowDrop(event)">
+<h2>🟧 En revisión <span id="c3"></span></h2>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Coordinación de disciplinas del modelo BIM</strong><br>
+👤 Darlis Jara<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Detección de interferencias (Clash Detection)</strong><br>
+👤 Darlis Jara<br>
+<span class="badge media">Media</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Generación de entregables del proyecto BIM</strong><br>
+👤 Darlis Jara<br>
+<span class="badge media">Media</span>
+</div>
+
+</div>
+
+<!-- HECHO -->
+<div class="column" id="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+<h2>🟩 Hecho <span id="c4"></span></h2>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Definición del alcance del proyecto BIM</strong><br>
+👤 Marcela Romero<br>
+<span class="badge alta">Alta</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Elaboración del plan de trabajo</strong><br>
+👤 Marcela Romero<br>
+<span class="badge alta">Alta</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Elaboración del cronograma del proyecto</strong><br>
+👤 Darlis Jara<br>
+<span class="badge alta">Alta</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Identificación de riesgos del proyecto</strong><br>
+👤 Marcela Romero<br>
+<span class="badge alta">Alta</span>
+</div>
+
+<div class="card" draggable="true" ondragstart="drag(event)">
+<strong>Entrega final del proyecto BIM</strong><br>
+👤 Marcela Romero<br>
+<span class="badge baja">Baja</span>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let dragged;
+
+function allowDrop(e){e.preventDefault();}
+function drag(e){dragged=e.target;}
+
+function drop(e){
+    e.preventDefault();
+    e.target.closest(".column").appendChild(dragged);
+    update();
+}
+
+function createCard(title,desc,priority,responsable){
+    let div=document.createElement("div");
+    div.className="card";
+    div.draggable=true;
+    div.ondragstart=drag;
+
+    div.innerHTML=`
+    <strong>${title}</strong><br>
+    <small>${desc}</small><br>
+    👤 ${responsable}<br>
+    <span class="badge ${priority}">${priority}</span>
+    `;
+
+    return div;
+}
+
+function addCard(){
+    let t=title.value;
+    let d=desc.value;
+    let p=priority.value;
+    let r=responsable.value;
+
+    if(t==="") return;
+
+    document.getElementById("todo").appendChild(createCard(t,d,p,r));
+    update();
+}
+
+function update(){
+    let total=document.querySelectorAll(".card").length;
+    let done=document.querySelectorAll("#done .card").length;
+    let percent= total? Math.round(done/total*100):0;
+
+    progressFill.style.width=percent+"%";
+    progressText.innerText=percent+"%";
+
+    c1.innerText=document.querySelectorAll("#todo .card").length;
+    c2.innerText=document.querySelectorAll("#doing .card").length;
+    c3.innerText=document.querySelectorAll("#review .card").length;
+    c4.innerText=document.querySelectorAll("#done .card").length;
+}
+
+update();
+</script>
+
+</body>
+</html>
